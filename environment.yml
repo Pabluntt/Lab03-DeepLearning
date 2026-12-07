@@ -1,0 +1,15 @@
+name: lab_pytorch
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - jupyter
+      - matplotlib
+      - numpy
+      - optuna
+      - pandas
+      - pyreadstat
+      - scikit-learn
+      - streamlit
+      - torch
+      - tsai
