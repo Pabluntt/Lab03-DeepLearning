@@ -1,0 +1,89 @@
+{
+  "arch": "fcn",
+  "latent_dim": 64,
+  "n_classes": 7,
+  "best": {
+    "val_macro_f1": 0.13851613787641084,
+    "val_accuracy": 0.422680412371134,
+    "epoch": 3
+  },
+  "epochs_ran": 13,
+  "elapsed_sec": 1.6065053939819336,
+  "n_params": 4455,
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.04093498298138138,
+      "val_accuracy": 0.07731958762886598
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.13594513090123028,
+      "val_accuracy": 0.4020618556701031
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.13851613787641084,
+      "val_accuracy": 0.422680412371134
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.13781456638599496,
+      "val_accuracy": 0.422680412371134
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 0.12999284180386542,
+      "val_accuracy": 0.42783505154639173
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 0.10899289389855427,
+      "val_accuracy": 0.4175257731958763
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 0.08298319327731093,
+      "val_accuracy": 0.4072164948453608
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 0.0826792255363684,
+      "val_accuracy": 0.4072164948453608
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 13,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    }
+  ],
+  "seed": 42,
+  "config": {
+    "lr": 0.0008012737503998541,
+    "weight_decay": 2.62108787826544e-06,
+    "batch_size": 32,
+    "channels": 16,
+    "kernel": 3,
+    "dropout": 0.0
+  }
+}

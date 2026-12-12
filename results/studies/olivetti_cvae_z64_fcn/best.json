@@ -1,0 +1,43 @@
+{
+  "study": "olivetti_cvae_z64_fcn",
+  "dataset": "olivetti",
+  "encoder": "cvae",
+  "latent_dim": 64,
+  "arch": "fcn",
+  "n_trials": 10,
+  "best_value": 0.6234523809523809,
+  "best_params": {
+    "channels": 32,
+    "lr": 0.001205712628744377,
+    "weight_decay": 6.251373574521755e-05,
+    "batch_size": 16
+  },
+  "best_trial": 0,
+  "best_user_attrs": {
+    "val_macro_f1": 0.6234523809523809,
+    "val_accuracy": 0.65,
+    "best_epoch": 48,
+    "epochs_ran": 50,
+    "elapsed_sec": 4.205569267272949,
+    "n_params": 18184,
+    "checkpoint": "results\\studies\\olivetti_cvae_z64_fcn\\trial_000\\model.pt",
+    "seed": 42,
+    "encoder_checkpoint": "results\\olivetti_cvae_z64_seed42\\autoencoder\\best_model.pt"
+  },
+  "encoder_meta": {
+    "dataset": "olivetti",
+    "encoder": "cvae",
+    "latent_dim": 64,
+    "seed": 42,
+    "checkpoint": "results\\olivetti_cvae_z64_seed42\\autoencoder\\best_model.pt",
+    "codes_dir": "results\\olivetti_cvae_z64_seed42\\codes",
+    "best_val_mse": 0.006095604350169499,
+    "best_epoch": 30,
+    "epochs_ran": 30,
+    "elapsed_sec": 10.370262861251831,
+    "n_train": 240,
+    "n_val": 60,
+    "n_test": 100,
+    "n_classes": 40
+  }
+}

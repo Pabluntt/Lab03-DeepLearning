@@ -1,0 +1,16 @@
+{
+  "dataset": "olivetti",
+  "encoder": "cae",
+  "latent_dim": 64,
+  "seed": 2026,
+  "checkpoint": "results\\olivetti_cae_z64_seed2026\\autoencoder\\best_model.pt",
+  "codes_dir": "results\\olivetti_cae_z64_seed2026\\codes",
+  "best_val_mse": 0.006205323959390322,
+  "best_epoch": 30,
+  "epochs_ran": 30,
+  "elapsed_sec": 7.033183336257935,
+  "n_train": 240,
+  "n_val": 60,
+  "n_test": 100,
+  "n_classes": 40
+}

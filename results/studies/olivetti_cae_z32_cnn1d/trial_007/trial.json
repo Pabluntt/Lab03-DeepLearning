@@ -1,0 +1,27 @@
+{
+  "study": "olivetti_cae_z32_cnn1d",
+  "trial": 7,
+  "params": {
+    "channels": 32,
+    "kernel_size": 5,
+    "dropout": 0.0,
+    "lr": 0.0002879775265707035,
+    "weight_decay": 9.4525713910723e-06,
+    "batch_size": 16
+  },
+  "result": {
+    "val_macro_f1": 0.8941666666666667,
+    "val_accuracy": 0.9166666666666666,
+    "epoch": 41,
+    "best_epoch": 41,
+    "epochs_ran": 50,
+    "elapsed_sec": 3.163989543914795,
+    "n_params": 92456,
+    "checkpoint": "results\\studies\\olivetti_cae_z32_cnn1d\\trial_007\\model.pt"
+  },
+  "seed": 42,
+  "encoder": "cae",
+  "latent_dim": 32,
+  "arch": "cnn1d",
+  "dataset": "olivetti"
+}

@@ -1,0 +1,94 @@
+{
+  "arch": "fcn",
+  "latent_dim": 64,
+  "n_classes": 7,
+  "best": {
+    "val_macro_f1": 0.13815494849977608,
+    "val_accuracy": 0.4329896907216495,
+    "epoch": 4
+  },
+  "epochs_ran": 14,
+  "elapsed_sec": 1.718724250793457,
+  "n_params": 4455,
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.10423377818683846,
+      "val_accuracy": 0.23711340206185566
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.12909511630739254,
+      "val_accuracy": 0.3865979381443299
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.13339601574895693,
+      "val_accuracy": 0.4072164948453608
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.13815494849977608,
+      "val_accuracy": 0.4329896907216495
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 0.11035895386306296,
+      "val_accuracy": 0.422680412371134
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 0.08403361344537816,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 0.08403361344537816,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 0.0994776288893936,
+      "val_accuracy": 0.422680412371134
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 13,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 14,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    }
+  ],
+  "seed": 42,
+  "config": {
+    "lr": 0.0010249322216924156,
+    "weight_decay": 2.091498132903561e-05,
+    "batch_size": 32,
+    "channels": 16,
+    "kernel": 3,
+    "dropout": 0.0
+  }
+}

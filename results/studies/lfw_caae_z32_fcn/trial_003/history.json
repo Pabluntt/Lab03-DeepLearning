@@ -1,0 +1,84 @@
+{
+  "arch": "fcn",
+  "latent_dim": 32,
+  "n_classes": 7,
+  "best": {
+    "val_macro_f1": 0.16803120625586163,
+    "val_accuracy": 0.39690721649484534,
+    "epoch": 2
+  },
+  "epochs_ran": 12,
+  "elapsed_sec": 1.3495769500732422,
+  "n_params": 4455,
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.045945945945945955,
+      "val_accuracy": 0.08247422680412371
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.16803120625586163,
+      "val_accuracy": 0.39690721649484534
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.1411204045905466,
+      "val_accuracy": 0.4175257731958763
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.14436184318340956,
+      "val_accuracy": 0.4329896907216495
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 0.11507936507936509,
+      "val_accuracy": 0.422680412371134
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 0.0994776288893936,
+      "val_accuracy": 0.422680412371134
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 0.09166230594802025,
+      "val_accuracy": 0.4175257731958763
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    }
+  ],
+  "seed": 42,
+  "config": {
+    "lr": 0.0008012737503998541,
+    "weight_decay": 2.62108787826544e-06,
+    "batch_size": 32,
+    "channels": 16,
+    "kernel": 3,
+    "dropout": 0.0
+  }
+}

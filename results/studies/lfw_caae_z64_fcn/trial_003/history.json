@@ -1,0 +1,89 @@
+{
+  "arch": "fcn",
+  "latent_dim": 64,
+  "n_classes": 7,
+  "best": {
+    "val_macro_f1": 0.12311287559916614,
+    "val_accuracy": 0.36597938144329895,
+    "epoch": 3
+  },
+  "epochs_ran": 13,
+  "elapsed_sec": 1.5154800415039062,
+  "n_params": 4455,
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.05595192984355546,
+      "val_accuracy": 0.09278350515463918
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.115524748955834,
+      "val_accuracy": 0.33505154639175255
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.12311287559916614,
+      "val_accuracy": 0.36597938144329895
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.12073235091137904,
+      "val_accuracy": 0.36597938144329895
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 0.12295292256381751,
+      "val_accuracy": 0.42783505154639173
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 0.09175562116738588,
+      "val_accuracy": 0.4175257731958763
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 0.0837257980115123,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 13,
+      "val_macro_f1": 0.08342022940563086,
+      "val_accuracy": 0.41237113402061853
+    }
+  ],
+  "seed": 42,
+  "config": {
+    "lr": 0.0008012737503998541,
+    "weight_decay": 2.62108787826544e-06,
+    "batch_size": 32,
+    "channels": 16,
+    "kernel": 3,
+    "dropout": 0.0
+  }
+}

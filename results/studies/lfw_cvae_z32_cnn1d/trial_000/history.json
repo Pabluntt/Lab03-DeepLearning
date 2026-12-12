@@ -1,0 +1,99 @@
+{
+  "arch": "cnn1d",
+  "latent_dim": 32,
+  "n_classes": 7,
+  "best": {
+    "val_macro_f1": 0.6458610544507353,
+    "val_accuracy": 0.7216494845360825,
+    "epoch": 5
+  },
+  "epochs_ran": 15,
+  "elapsed_sec": 1.9116942882537842,
+  "n_params": 20679,
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.5089401141651583,
+      "val_accuracy": 0.6391752577319587
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.5928182452091404,
+      "val_accuracy": 0.711340206185567
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.5726203808269025,
+      "val_accuracy": 0.6701030927835051
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.5832020223410376,
+      "val_accuracy": 0.6752577319587629
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 0.6458610544507353,
+      "val_accuracy": 0.7216494845360825
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 0.5699430276887637,
+      "val_accuracy": 0.6649484536082474
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 0.5723351242756693,
+      "val_accuracy": 0.6752577319587629
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 0.6375756112019849,
+      "val_accuracy": 0.7061855670103093
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 0.5960394526502425,
+      "val_accuracy": 0.6855670103092784
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 0.6209592166759155,
+      "val_accuracy": 0.711340206185567
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 0.5984701426543985,
+      "val_accuracy": 0.6855670103092784
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 0.6074205267203788,
+      "val_accuracy": 0.6958762886597938
+    },
+    {
+      "epoch": 13,
+      "val_macro_f1": 0.5662439652159078,
+      "val_accuracy": 0.6494845360824743
+    },
+    {
+      "epoch": 14,
+      "val_macro_f1": 0.5977900388007199,
+      "val_accuracy": 0.6804123711340206
+    },
+    {
+      "epoch": 15,
+      "val_macro_f1": 0.6134339598037732,
+      "val_accuracy": 0.7010309278350515
+    }
+  ],
+  "seed": 42,
+  "config": {
+    "lr": 0.00190303683817358,
+    "weight_decay": 6.358358856676247e-05,
+    "batch_size": 16,
+    "channels": 32,
+    "kernel": 3,
+    "dropout": 0.0
+  }
+}

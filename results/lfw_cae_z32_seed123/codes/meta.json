@@ -1,0 +1,16 @@
+{
+  "dataset": "lfw",
+  "encoder": "cae",
+  "latent_dim": 32,
+  "seed": 123,
+  "checkpoint": "results\\lfw_cae_z32_seed123\\autoencoder\\best_model.pt",
+  "codes_dir": "results\\lfw_cae_z32_seed123\\codes",
+  "best_val_mse": 0.007145214268995314,
+  "best_epoch": 26,
+  "epochs_ran": 30,
+  "elapsed_sec": 19.959434270858765,
+  "n_train": 772,
+  "n_val": 194,
+  "n_test": 322,
+  "n_classes": 7
+}
