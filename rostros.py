@@ -7,7 +7,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from src.data.datasets import load_dataset, stratified_splits, validate_splits, save_splits, load_splits
+from src.data.datasets import (
+    load_dataset, stratified_splits, validate_splits, save_splits, load_splits, save_class_names,
+)
 from src.training.train import get_device, set_seed
 from src.training.experiments import (
     run_study, prepare_representation, ENCODERS, DIMS, CLFS,
@@ -21,6 +23,7 @@ def _ensure_splits(data, splits_path: Path, seed: int = 42):
     else:
         splits = stratified_splits(data.labels, seed=seed)
         save_splits(splits_path, splits, {"dataset": data.name, "seed": seed})
+    save_class_names(splits_path.parent / f"classes_{data.name}.json", data)
     stats = validate_splits(splits, data.labels)
     return splits, stats
 

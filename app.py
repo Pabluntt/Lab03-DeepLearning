@@ -8,6 +8,7 @@ from PIL import Image
 
 from src.models.autoencoders import ConvAutoencoder, ConvVAE, ConvAAE
 from src.models.classifiers import build_classifier
+from src.data.datasets import load_class_names
 
 st.set_page_config(page_title="Lab 3 - Reconocimiento facial", layout="wide")
 st.title("Laboratorio 3 - Codificacion y reconocimiento de rostros")
@@ -59,13 +60,19 @@ if not rows:
 
 datasets = sorted({r["dataset"] for r in rows})
 col1, col2, col3, col4 = st.columns(4)
-dataset = col1.selectbox("Base", datasets)
+dataset = col1.selectbox("Base", datasets, format_func=str.upper)
 encoders = sorted({r["encoder"] for r in rows if r["dataset"] == dataset})
-encoder = col2.selectbox("Codificador", encoders)
+encoder = col2.selectbox("Codificador", encoders, format_func=str.upper)
 dims = sorted({int(r["latent_dim"]) for r in rows if r["dataset"] == dataset and r["encoder"] == encoder})
 latent_dim = col3.selectbox("Dimension z", dims)
 archs = sorted({r["arch"] for r in rows if r["dataset"] == dataset and r["encoder"] == encoder and int(r["latent_dim"]) == latent_dim})
-arch = col4.selectbox("Clasificador", archs)
+arch = col4.selectbox("Clasificador", archs, format_func=str.upper)
+
+class_names = load_class_names(RESULTS / f"classes_{dataset}.json")
+
+
+def label_name(idx: int) -> str:
+    return class_names.get(idx, f"Identidad {idx}")
 
 candidates = [r for r in rows if r["dataset"]==dataset and r["encoder"]==encoder and int(r["latent_dim"])==latent_dim and r["arch"]==arch]
 chosen = sorted(candidates, key=lambda r: r.get("test_macro_f1", -1), reverse=True)[0]
@@ -113,13 +120,23 @@ if uploaded is not None:
     c1, c2, c3 = st.columns(3)
     c1.image(x, caption="Entrada (64x64 gris)", clamp=True, width=200)
     c2.image(x_hat.squeeze().cpu().numpy(), caption="Reconstruccion", clamp=True, width=200)
-    c3.metric("Prediccion", str(pred))
+    c3.metric("Prediccion", label_name(pred))
+    c3.caption(f"Clase {pred} · {dataset.upper()} · {encoder.upper()} z={latent_dim} · {arch.upper()}")
     c3.metric("Confianza", f"{conf:.3f}")
     if true_label.strip() != "":
-        c3.write(f"Identidad real: {true_label.strip()}")
+        try:
+            true_id = int(true_label.strip())
+            true_text = f"{true_id} - {label_name(true_id)}"
+        except ValueError:
+            true_text = true_label.strip()
+        c3.write(f"Identidad real: {true_text}")
 
     with st.expander("Vector latente z (normalizado)"):
         st.write(z_np[0].round(4).tolist())
     with st.expander("Probabilidades (top 10)"):
         top = np.argsort(-probs)[:10]
-        st.table({"clase": [int(i) for i in top], "prob": [float(probs[i]) for i in top]})
+        st.table({
+            "clase": [int(i) for i in top],
+            "identidad": [label_name(int(i)) for i in top],
+            "prob": [float(probs[i]) for i in top],
+        })
