@@ -1,0 +1,17 @@
+{
+  "dataset": "olivetti",
+  "pipeline_version": 2,
+  "encoder": "cae",
+  "latent_dim": 32,
+  "seed": 123,
+  "checkpoint": "results_revalidation\\olivetti_cae_z32_seed123\\autoencoder\\best_model.pt",
+  "codes_dir": "results_revalidation\\olivetti_cae_z32_seed123\\codes",
+  "best_val_mse": 0.005665551250179608,
+  "best_epoch": 30,
+  "epochs_ran": 30,
+  "elapsed_sec": 7.774717330932617,
+  "n_train": 240,
+  "n_val": 60,
+  "n_test": 100,
+  "n_classes": 40
+}

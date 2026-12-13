@@ -1,0 +1,17 @@
+{
+  "dataset": "lfw",
+  "pipeline_version": 2,
+  "encoder": "cae",
+  "latent_dim": 64,
+  "seed": 42,
+  "checkpoint": "results_revalidation\\lfw_cae_z64_seed42\\autoencoder\\best_model.pt",
+  "codes_dir": "results_revalidation\\lfw_cae_z64_seed42\\codes",
+  "best_val_mse": 0.004387985605304849,
+  "best_epoch": 29,
+  "epochs_ran": 30,
+  "elapsed_sec": 24.306729555130005,
+  "n_train": 772,
+  "n_val": 194,
+  "n_test": 322,
+  "n_classes": 7
+}

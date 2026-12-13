@@ -1,0 +1,27 @@
+{
+  "pipeline_version": 2,
+  "dataset": "olivetti",
+  "encoder": "caae",
+  "latent_dim": 32,
+  "arch": "fcn",
+  "seed": 42,
+  "test_macro_f1": 0.24988095238095237,
+  "test_accuracy": 0.31,
+  "val_macro_f1": 0.33964285714285714,
+  "val_accuracy": 0.3333333333333333,
+  "best_epoch": 49,
+  "epochs_ran": 50,
+  "elapsed_sec": 2.0917019844055176,
+  "n_params": 18184,
+  "encoder_best_val_mse": 0.01277393251657486,
+  "encoder_test_mse": 0.012349494993686675,
+  "encoder_best_epoch": 30,
+  "encoder_checkpoint": "results_revalidation\\olivetti_caae_z32_seed42\\autoencoder\\best_model.pt",
+  "classifier_checkpoint": "results_revalidation\\final\\olivetti\\caae_z32\\fcn\\seed_42\\model.pt",
+  "params": {
+    "channels": 32,
+    "lr": 0.0007725378389307352,
+    "weight_decay": 0.000133112160807369,
+    "batch_size": 32
+  }
+}

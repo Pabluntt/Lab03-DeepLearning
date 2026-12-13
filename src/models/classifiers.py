@@ -1,5 +1,8 @@
 ﻿from __future__ import annotations
 
+import os
+import sys
+
 import torch
 from torch import nn
 
@@ -36,6 +39,16 @@ def build_classifier(arch: str, latent_dim: int, n_classes: int, channels: int =
         return LatentCNN1D(latent_dim=latent_dim, n_classes=n_classes, channels=channels, kernel=kernel, dropout=dropout)
     if arch == "fcn":
         # FCN de tsai: arquitectura fija segun PDF [w,2w,w], kernels [7,5,3]
+        # fastdownload (importado por tsai) usa fcntl, que no existe en Windows.
+        # Este fallback solo cubre el bloqueo de archivos no necesario en el
+        # uso local del laboratorio; otros sistemas usan el módulo estándar.
+        if os.name == "nt":
+            try:
+                import fcntl  # noqa: F401
+            except ModuleNotFoundError:
+                from ..compat import fcntl as windows_fcntl
+
+                sys.modules["fcntl"] = windows_fcntl
         try:
             from tsai.models.FCN import FCN
         except Exception:

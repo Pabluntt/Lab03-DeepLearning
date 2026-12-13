@@ -1,0 +1,90 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[margin=1.55cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,amsmath,microtype,caption}
+\usepackage{float}
+\setlength{\columnsep}{0.65cm}
+\title{Laboratorio 03: Codificaci\'on y reconocimiento de rostros\\\large Revalidaci\'on de m\'etricas y an\'alisis actualizado}
+\author{Pablo L\'opez \and Ignacio Garc\'ia\\\small Escuela de Ingenier\'ia, Universidad Cat\'olica del Norte\\\small Asignatura Deep Learning (2026-02)}
+\date{13 de diciembre de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Se revalidan los resultados de tres autoencoders faciales (CAE, CVAE y CAAE), cÃ³digos latentes de 32 y 64 dimensiones y dos clasificadores 1D en Olivetti y un subconjunto de LFW. Se reutilizan los mejores hiperparÃ¡metros encontrados exclusivamente en validaciÃ³n y se vuelven a entrenar encoders y clasificadores con semillas 42, 123 y 2026. La mejor configuraciÃ³n es CVAE-$z=64$ con CNN 1D en Olivetti (macro-F1 0,922 $\pm$ 0,011) y CAE-$z=64$ con CNN 1D en LFW (macro-F1 0,737 $\pm$ 0,005). Estos resultados reemplazan las cifras anteriores del informe, que atribuÃ­an el mejor desempeÃ±o al CAAE en ambas bases.
+\end{abstract}
+\section{IntroducciÃ³n}
+El reconocimiento facial se plantea como clasificaciÃ³n cerrada de identidades conocidas: un encoder comprime cada imagen en un vector latente y un clasificador predice la identidad. Se comparan CAE, CVAE y CAAE, con $z\in\{32,64\}$, y CNN 1D propia frente a FCN 1D de \texttt{tsai}. El objetivo es medir la utilidad discriminativa de los cÃ³digos, no solo su capacidad de reconstrucciÃ³n.
+\section{Datos y mÃ©todo}
+Olivetti contiene 400 imÃ¡genes de 40 identidades. LFW se construyÃ³ con \texttt{fetch\_lfw\_people} (mÃ­nimo 70 imÃ¡genes por persona, escala de grises, reducciÃ³n inicial a la mitad) y contiene 1.288 imÃ¡genes de 7 identidades. Se reescalaron a $64\times64$ y $[0,1]$. La particiÃ³n estratificada fija (semilla 42) es 60/15/25: Olivetti 240/60/100 y LFW 772/194/322 para train/validaciÃ³n/test.
+
+Se reutilizaron los 24 mejores estudios Optuna v2 (12 por base; 10 trials cada uno). Para la revalidaciÃ³n se copiaron sus archivos \texttt{best.json} a una carpeta separada y se ejecutÃ³ de nuevo la evaluaciÃ³n final con las tres semillas. Por semilla se reentrenÃ³ el encoder y se compartiÃ³ entre clasificadores; el clasificador se seleccionÃ³ por macro-F1 de validaciÃ³n. TEST no intervino en bÃºsqueda ni selecciÃ³n. Se informan media y desviaciÃ³n estÃ¡ndar poblacional entre las tres semillas. El MSE de reconstrucciÃ³n se calcula en TEST y se cuenta una sola vez por encoder, dimensiÃ³n y semilla.
+\section{Resultados}
+La Figura~\ref{fig:f1} resume las 24 combinaciones revalidadas. La mejor configuraciÃ³n en Olivetti fue CVAE-$z=64$ + CNN 1D (macro-F1 0,922 $\pm$ 0,011; exactitud 0,933 $\pm$ 0,009). En LFW fue CAE-$z=64$ + CNN 1D (macro-F1 0,737 $\pm$ 0,005; exactitud 0,801 $\pm$ 0,004).
+
+La media macro-F1 de la configuración ganadora queda a menos de dos puntos porcentuales de la v2 guardada en ambas bases. Esto no implica coincidencia de todas las configuraciones: la mayor diferencia absoluta entre configuraciones es Olivetti 0.116; Lfw 0.090. Se interpretan las diferencias restantes como variabilidad de entrenamiento y se reporta esta revalidación. La Tabla~\ref{tab:all} da las mÃ©tricas completas y la Tabla~\ref{tab:seed} desglosa las mejores configuraciones por semilla.
+\begin{figure*}[t]
+\centering\includegraphics[width=.88\textwidth]{figura_f1_lab03.png}
+\caption{Macro-F1 medio en TEST por configuraciÃ³n; barras de error: desviaciÃ³n estÃ¡ndar entre semillas.}\label{fig:f1}
+\end{figure*}
+\begin{table*}[t]
+\centering\small\caption{Resultados revalidados en TEST (media $\pm$ desviaciÃ³n estÃ¡ndar).}\label{tab:all}
+\begin{tabular}{lllrrr}\toprule Base & Encoder & $z$ & Clasificador & Macro-F1 & Exactitud \\\midrule
+Olivetti & CAAE & 32 & CNN1D & 0,752 $\pm$ 0,102 & 0,787 $\pm$ 0,085 \\
+Olivetti & CAAE & 32 & FCN & 0,347 $\pm$ 0,074 & 0,410 $\pm$ 0,078 \\
+Olivetti & CAAE & 64 & CNN1D & 0,737 $\pm$ 0,054 & 0,770 $\pm$ 0,043 \\
+Olivetti & CAAE & 64 & FCN & 0,289 $\pm$ 0,058 & 0,357 $\pm$ 0,057 \\
+Olivetti & CAE & 32 & CNN1D & 0,915 $\pm$ 0,023 & 0,927 $\pm$ 0,021 \\
+Olivetti & CAE & 32 & FCN & 0,722 $\pm$ 0,023 & 0,760 $\pm$ 0,014 \\
+Olivetti & CAE & 64 & CNN1D & 0,901 $\pm$ 0,022 & 0,913 $\pm$ 0,017 \\
+Olivetti & CAE & 64 & FCN & 0,610 $\pm$ 0,038 & 0,643 $\pm$ 0,038 \\
+Olivetti & CVAE & 32 & CNN1D & 0,907 $\pm$ 0,014 & 0,920 $\pm$ 0,008 \\
+Olivetti & CVAE & 32 & FCN & 0,742 $\pm$ 0,011 & 0,760 $\pm$ 0,008 \\
+Olivetti & CVAE & 64 & CNN1D & 0,922 $\pm$ 0,011 & 0,933 $\pm$ 0,009 \\
+Olivetti & CVAE & 64 & FCN & 0,644 $\pm$ 0,013 & 0,693 $\pm$ 0,019 \\
+Lfw & CAAE & 32 & CNN1D & 0,379 $\pm$ 0,014 & 0,526 $\pm$ 0,037 \\
+Lfw & CAAE & 32 & FCN & 0,222 $\pm$ 0,027 & 0,359 $\pm$ 0,030 \\
+Lfw & CAAE & 64 & CNN1D & 0,553 $\pm$ 0,032 & 0,663 $\pm$ 0,023 \\
+Lfw & CAAE & 64 & FCN & 0,218 $\pm$ 0,056 & 0,416 $\pm$ 0,062 \\
+Lfw & CAE & 32 & CNN1D & 0,660 $\pm$ 0,012 & 0,737 $\pm$ 0,013 \\
+Lfw & CAE & 32 & FCN & 0,333 $\pm$ 0,064 & 0,465 $\pm$ 0,024 \\
+Lfw & CAE & 64 & CNN1D & 0,737 $\pm$ 0,005 & 0,801 $\pm$ 0,004 \\
+Lfw & CAE & 64 & FCN & 0,210 $\pm$ 0,012 & 0,405 $\pm$ 0,045 \\
+Lfw & CVAE & 32 & CNN1D & 0,642 $\pm$ 0,008 & 0,720 $\pm$ 0,007 \\
+Lfw & CVAE & 32 & FCN & 0,281 $\pm$ 0,055 & 0,443 $\pm$ 0,007 \\
+Lfw & CVAE & 64 & CNN1D & 0,715 $\pm$ 0,027 & 0,791 $\pm$ 0,024 \\
+Lfw & CVAE & 64 & FCN & 0,242 $\pm$ 0,012 & 0,377 $\pm$ 0,056 \\
+\bottomrule\end{tabular}\\[2pt]\footnotesize Cada mÃ©trica resume las semillas 42, 123 y 2026; $n=3$.
+\end{table*}
+\begin{table}[H]\centering\small\caption{Mejores modelos: variaciÃ³n por semilla.}\label{tab:seed}
+\begin{tabular}{lrrr}\toprule Base & Semilla & Macro-F1 & Exactitud \\\midrule
+Olivetti & 42 & 0,922 & 0,940 \\\\
+Olivetti & 123 & 0,936 & 0,940 \\\\
+Olivetti & 2026 & 0,909 & 0,920 \\\\
+Lfw & 42 & 0,741 & 0,807 \\\\
+Lfw & 123 & 0,740 & 0,798 \\\\
+Lfw & 2026 & 0,729 & 0,798 \\\\
+\bottomrule\end{tabular}\end{table}
+\section{DiscusiÃ³n}
+El desempeÃ±o mÃ¡ximo en Olivetti es superior al de LFW, consistente con las condiciones mÃ¡s controladas de Olivetti y la mayor variabilidad de pose, iluminaciÃ³n y expresiÃ³n en LFW. La diferencia no debe atribuirse Ãºnicamente al tipo de autoencoder: la configuraciÃ³n Ã³ptima cambia entre bases. El CAAE no es el mejor en las evaluaciones revalidadas; por tanto, las afirmaciones del PDF previo que lo presentaban como ganador se corrigieron.
+
+La CNN 1D supera a FCN 1D en 12 de 12 comparaciones base-encoder-dimensiÃ³n. Esto respalda su mejor ajuste dentro de este protocolo, no una superioridad general fuera de estos datos. El tamaÃ±o latente tampoco tiene efecto uniforme: duplicar $z$ no garantiza mejorar macro-F1. Macro-F1 y exactitud se consideran conjuntamente, especialmente por el desbalance de identidades en LFW.
+
+El MSE de reconstrucciÃ³n mide fidelidad visual y no separabilidad de identidades; no debe usarse como sustituto de la evaluaciÃ³n discriminativa. Las matrices de confusiÃ³n por configuraciÃ³n y semilla se conservan en CSV/NPY dentro de \texttt{results\_revalidation/final/} para inspecciÃ³n de errores por identidad; el promedio global no permite concluir quÃ© clases concentran los errores sin dicho anÃ¡lisis especÃ­fico.
+\begin{table}[H]\centering\scriptsize\caption{MSE de reconstruccion en TEST (media $\pm$ desviacion estandar).}\label{tab:mse}
+\begin{tabular}{lrrr}\toprule Encoder & $z$ & Olivetti & LFW \\ \midrule
+CAE & 32 & 0,00541 $\pm$ 0,00031 & 0,00495 $\pm$ 0,00002 \\
+CAE & 64 & 0,00520 $\pm$ 0,00031 & 0,00419 $\pm$ 0,00012 \\
+CVAE & 32 & 0,00611 $\pm$ 0,00037 & 0,00509 $\pm$ 0,00009 \\
+CVAE & 64 & 0,00573 $\pm$ 0,00021 & 0,00476 $\pm$ 0,00004 \\
+CAAE & 32 & 0,01127 $\pm$ 0,00084 & 0,01033 $\pm$ 0,00031 \\
+CAAE & 64 & 0,01160 $\pm$ 0,00071 & 0,00818 $\pm$ 0,00064 \\
+\bottomrule\end{tabular}\end{table}
+\section{Conclusiones y limitaciones}
+La revalidaciÃ³n confirma que el resultado principal depende de la base: CVAE-$z=64$ + CNN 1D es la mejor configuraciÃ³n medida en Olivetti y CAE-$z=64$ + CNN 1D en LFW. Los valores se estimaron con tres semillas y una particiÃ³n fija; no representan una validaciÃ³n en nuevas particiones ni generalizaciÃ³n a identidades no vistas. El sistema realiza reconocimiento cerrado y no detecta sujetos desconocidos. LFW contiene solo siete identidades, por lo que sus resultados no representan el conjunto completo.
+
+Como trabajo futuro se recomienda evaluar varias particiones independientes, analizar matrices de confusiÃ³n por clase y aÃ±adir rechazo de identidades desconocidas. La comparaciÃ³n presente debe interpretarse dentro del protocolo y las bases indicadas.
+\section{Reproducibilidad}
+La evaluaciÃ³n se repite con \texttt{python rostros.py eval-final --dataset olivetti --seeds 42,123,2026 --out results\_revalidation} y el comando equivalente para \texttt{lfw}. Los 24 estudios v2 y el cÃ³digo estÃ¡n en el repositorio; las salidas aisladas de revalidaciÃ³n se conservan en \texttt{results\_revalidation/}. El fuente de este informe es \texttt{Informe\_Lab03\_apendices\_final.tex} y la figura se genera mediante \texttt{python scripts/build\_report.py --results results\_revalidation}.
+\end{document}

@@ -35,7 +35,10 @@ def find_available():
 
 def resolve_result_path(value: str) -> Path:
     """Resolve saved absolute artifact paths after moving/unzipping the project."""
-    path = Path(value)
+    # Checkpoints created on Windows are serialized with backslashes. Normalize
+    # separators so the same bundle also works when extracted on POSIX systems.
+    normalized = value.replace("\\", "/")
+    path = Path(normalized)
     if path.exists():
         return path
     parts = path.parts
