@@ -1,0 +1,27 @@
+{
+  "study": "lfw_cvae_z32_cnn1d_v2",
+  "trial": 2,
+  "params": {
+    "channels": 32,
+    "kernel_size": 5,
+    "dropout": 0.4,
+    "lr": 0.000117115099555241,
+    "weight_decay": 6.647135865318028e-05,
+    "batch_size": 16
+  },
+  "result": {
+    "val_macro_f1": 0.6570340893725576,
+    "val_accuracy": 0.7164948453608248,
+    "epoch": 50,
+    "best_epoch": 50,
+    "epochs_ran": 50,
+    "elapsed_sec": 5.4124534130096436,
+    "n_params": 24839,
+    "checkpoint": "results/studies/lfw_cvae_z32_cnn1d_v2/trial_002/model.pt"
+  },
+  "seed": 42,
+  "encoder": "cvae",
+  "latent_dim": 32,
+  "arch": "cnn1d",
+  "dataset": "lfw"
+}

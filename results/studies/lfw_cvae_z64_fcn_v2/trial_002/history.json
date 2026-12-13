@@ -1,0 +1,114 @@
+{
+  "arch": "fcn",
+  "latent_dim": 64,
+  "n_classes": 7,
+  "best": {
+    "val_macro_f1": 0.13768353918278955,
+    "val_accuracy": 0.28865979381443296,
+    "epoch": 8
+  },
+  "epochs_ran": 18,
+  "elapsed_sec": 1.2497828006744385,
+  "n_params": 4455,
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.023410035155001594,
+      "val_accuracy": 0.04639175257731959
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.022922344191732676,
+      "val_accuracy": 0.04639175257731959
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.02324481916318651,
+      "val_accuracy": 0.04639175257731959
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.03423705248522767,
+      "val_accuracy": 0.061855670103092786
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 0.033527696793002916,
+      "val_accuracy": 0.05670103092783505
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 0.07661627186245183,
+      "val_accuracy": 0.10824742268041238
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 0.13093158452279768,
+      "val_accuracy": 0.20618556701030927
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 0.13768353918278955,
+      "val_accuracy": 0.28865979381443296
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 0.12015159168901886,
+      "val_accuracy": 0.3247422680412371
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 0.10688386382309864,
+      "val_accuracy": 0.3402061855670103
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 0.10691281343455257,
+      "val_accuracy": 0.3402061855670103
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 0.11296760419567438,
+      "val_accuracy": 0.3711340206185567
+    },
+    {
+      "epoch": 13,
+      "val_macro_f1": 0.11642158876201429,
+      "val_accuracy": 0.38144329896907214
+    },
+    {
+      "epoch": 14,
+      "val_macro_f1": 0.11544899650000846,
+      "val_accuracy": 0.3865979381443299
+    },
+    {
+      "epoch": 15,
+      "val_macro_f1": 0.1229774052478134,
+      "val_accuracy": 0.41237113402061853
+    },
+    {
+      "epoch": 16,
+      "val_macro_f1": 0.12551423731547956,
+      "val_accuracy": 0.42783505154639173
+    },
+    {
+      "epoch": 17,
+      "val_macro_f1": 0.12592289600163614,
+      "val_accuracy": 0.42783505154639173
+    },
+    {
+      "epoch": 18,
+      "val_macro_f1": 0.11376990356582194,
+      "val_accuracy": 0.422680412371134
+    }
+  ],
+  "seed": 42,
+  "config": {
+    "lr": 0.00018559980846490597,
+    "weight_decay": 3.549878832196506e-06,
+    "batch_size": 32,
+    "channels": 16,
+    "kernel": 3,
+    "dropout": 0.0
+  }
+}

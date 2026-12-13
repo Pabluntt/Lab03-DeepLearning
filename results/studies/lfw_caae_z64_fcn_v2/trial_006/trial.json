@@ -1,0 +1,26 @@
+{
+  "study": "lfw_caae_z64_fcn_v2",
+  "trial": 6,
+  "params": {
+    "channels": 16,
+    "dropout": 0.0,
+    "lr": 0.0010249322216924156,
+    "weight_decay": 2.091498132903561e-05,
+    "batch_size": 32
+  },
+  "result": {
+    "val_macro_f1": 0.11596108809223563,
+    "val_accuracy": 0.39690721649484534,
+    "epoch": 2,
+    "best_epoch": 2,
+    "epochs_ran": 12,
+    "elapsed_sec": 0.8315029144287109,
+    "n_params": 4455,
+    "checkpoint": "results/studies/lfw_caae_z64_fcn_v2/trial_006/model.pt"
+  },
+  "seed": 42,
+  "encoder": "caae",
+  "latent_dim": 64,
+  "arch": "fcn",
+  "dataset": "lfw"
+}

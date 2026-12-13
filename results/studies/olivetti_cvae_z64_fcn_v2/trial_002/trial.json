@@ -1,0 +1,26 @@
+{
+  "study": "olivetti_cvae_z64_fcn_v2",
+  "trial": 2,
+  "params": {
+    "channels": 16,
+    "dropout": 0.0,
+    "lr": 0.00018559980846490597,
+    "weight_decay": 3.549878832196506e-06,
+    "batch_size": 32
+  },
+  "result": {
+    "val_macro_f1": 0.011923076923076923,
+    "val_accuracy": 0.05,
+    "epoch": 17,
+    "best_epoch": 17,
+    "epochs_ran": 27,
+    "elapsed_sec": 0.8423235416412354,
+    "n_params": 5016,
+    "checkpoint": "results/studies/olivetti_cvae_z64_fcn_v2/trial_002/model.pt"
+  },
+  "seed": 42,
+  "encoder": "cvae",
+  "latent_dim": 64,
+  "arch": "fcn",
+  "dataset": "olivetti"
+}

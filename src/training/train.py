@@ -100,6 +100,9 @@ def train_autoencoder(
             list(model.encoder.parameters()) + list(model.decoder.parameters()),
             lr=lr, weight_decay=weight_decay,
         )
+        opt_enc = torch.optim.Adam(
+            model.encoder.parameters(), lr=lr, weight_decay=weight_decay,
+        )
         opt_d = torch.optim.Adam(model.discriminator.parameters(), lr=lr, weight_decay=weight_decay)
         bce = nn.BCEWithLogitsLoss()
 
@@ -140,26 +143,30 @@ def train_autoencoder(
                 rec.backward()
                 opt_rec.step()
 
-                # 2) discriminador
+                # 2) D: el prior normal es real (1) y E(x) es código (0).
                 opt_d.zero_grad()
                 with torch.no_grad():
-                    z_real = model.encode(xb)
-                z_fake = torch.randn_like(z_real)
-                real_logits = model.discriminator(z_real)
-                fake_logits = model.discriminator(z_fake)
-                real_labels = torch.ones(bsz, device=device)
-                fake_labels = torch.zeros(bsz, device=device)
-                loss_d = 0.5 * (bce(real_logits, real_labels) + bce(fake_logits, fake_labels))
+                    z_code = model.encode(xb)
+                z_prior = torch.randn_like(z_code)
+                prior_logits = model.discriminator(z_prior)
+                code_logits = model.discriminator(z_code.detach())
+                prior_labels = torch.ones(bsz, device=device)
+                code_labels = torch.zeros(bsz, device=device)
+                loss_d = 0.5 * (
+                    bce(prior_logits, prior_labels) + bce(code_logits, code_labels)
+                )
                 loss_d.backward()
                 opt_d.step()
 
-                # 3) encoder engaña al discriminador
-                opt_rec.zero_grad()
+                # 3) E engaña a D: sus códigos deben parecer muestras del prior.
+                opt_enc.zero_grad()
+                model.discriminator.requires_grad_(False)
                 z = model.encode(xb)
-                fake_logits = model.discriminator(z)
-                loss_g = bce(fake_logits, torch.ones(bsz, device=device))
+                code_logits = model.discriminator(z)
+                loss_g = bce(code_logits, prior_labels)
                 (adv_weight * loss_g).backward()
-                opt_rec.step()
+                opt_enc.step()
+                model.discriminator.requires_grad_(True)
 
                 rec_sum += rec.item() * bsz
                 d_loss_sum += loss_d.item() * bsz

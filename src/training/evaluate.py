@@ -11,7 +11,8 @@ from torch.utils.data import DataLoader
 from ..data.datasets import FaceDataset
 from .train import evaluate_classifier, get_device, load_norm_stats, save_norm_stats, set_seed, train_classifier
 from .experiments import (
-    CLFS, DIMS, ENCODERS, SEEDS_FINAL, _ensure_dir, _save_json, load_codes, prepare_representation,
+    CLFS, DIMS, ENCODERS, PIPELINE_VERSION, SEEDS_FINAL, _ensure_dir, _save_json, load_codes, prepare_representation,
+    study_name,
 )
 
 
@@ -78,7 +79,7 @@ def evaluate_final(
             # cargar mejores params por clasificador (de la búsqueda)
             params_by_arch = {}
             for arch in archs:
-                study_dir = out_root / "studies" / f"{data.name}_{encoder}_z{latent_dim}_{arch}"
+                study_dir = out_root / "studies" / study_name(data.name, encoder, latent_dim, arch)
                 best_path = study_dir / "best.json"
                 if not best_path.exists():
                     raise FileNotFoundError(
@@ -140,6 +141,7 @@ def evaluate_final(
                     cm = confusion_matrix(test_metrics["y_true"], test_metrics["y_pred"], labels=list(range(n_classes)))
 
                     row = {
+                        "pipeline_version": PIPELINE_VERSION,
                         "dataset": data.name,
                         "encoder": encoder,
                         "latent_dim": latent_dim,

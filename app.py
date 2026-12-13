@@ -9,6 +9,7 @@ from PIL import Image
 from src.models.autoencoders import ConvAutoencoder, ConvVAE, ConvAAE
 from src.models.classifiers import build_classifier
 from src.data.datasets import load_class_names
+from src.training.experiments import PIPELINE_VERSION
 
 st.set_page_config(page_title="Lab 3 - Reconocimiento facial", layout="wide")
 st.title("Laboratorio 3 - Codificacion y reconocimiento de rostros")
@@ -27,8 +28,23 @@ def find_available():
             m = json.loads(metrics_path.read_text(encoding="utf-8"))
         except Exception:
             continue
-        rows.append(m)
+        if m.get("pipeline_version") == PIPELINE_VERSION:
+            rows.append(m)
     return rows
+
+
+def resolve_result_path(value: str) -> Path:
+    """Resolve saved absolute artifact paths after moving/unzipping the project."""
+    path = Path(value)
+    if path.exists():
+        return path
+    parts = path.parts
+    if "results" in parts:
+        idx = parts.index("results")
+        relocated = RESULTS.joinpath(*parts[idx + 1 :])
+        if relocated.exists():
+            return relocated
+    return path
 
 
 def load_encoder(encoder: str, latent_dim: int, checkpoint: str, device):
@@ -75,17 +91,29 @@ def label_name(idx: int) -> str:
     return class_names.get(idx, f"Identidad {idx}")
 
 candidates = [r for r in rows if r["dataset"]==dataset and r["encoder"]==encoder and int(r["latent_dim"])==latent_dim and r["arch"]==arch]
-chosen = sorted(candidates, key=lambda r: r.get("test_macro_f1", -1), reverse=True)[0]
-st.write(f"Configuracion seleccionada (mejor seed disponible): seed={chosen['seed']}, test macro-F1={chosen.get('test_macro_f1',0):.4f}, test acc={chosen.get('test_accuracy',0):.4f}")
+# La demo usa una semilla fijada de antemano. TEST no selecciona checkpoints.
+chosen = next((r for r in candidates if int(r["seed"]) == 42), candidates[0])
+summary_path = RESULTS / "final" / dataset / "final_results.json"
+summary = json.loads(summary_path.read_text(encoding="utf-8"))
+aggregate = next(r for r in summary["aggregates"]
+                 if r["encoder"] == encoder and int(r["latent_dim"]) == int(latent_dim) and r["arch"] == arch)
+st.write(f"Checkpoint de demostración: seed={chosen['seed']} (semilla fijada, no elegida por TEST).")
+st.write(
+    f"Resultados agregados de TEST (3 semillas): macro-F1 "
+    f"{aggregate['test_macro_f1_mean']:.3f} ± {aggregate['test_macro_f1_std']:.3f}; "
+    f"accuracy {aggregate['test_accuracy_mean']:.3f} ± {aggregate['test_accuracy_std']:.3f}."
+)
 
 device = torch.device("cpu")
-enc_model, mt = load_encoder(encoder, int(latent_dim), chosen["encoder_checkpoint"], device)
+encoder_checkpoint = resolve_result_path(chosen["encoder_checkpoint"])
+classifier_checkpoint = resolve_result_path(chosen["classifier_checkpoint"])
+enc_model, mt = load_encoder(encoder, int(latent_dim), str(encoder_checkpoint), device)
 
-clf_ckpt = torch.load(chosen["classifier_checkpoint"], map_location=device, weights_only=False)
+clf_ckpt = torch.load(classifier_checkpoint, map_location=device, weights_only=False)
 n_classes = int(clf_ckpt["n_classes"])
-clf_model = load_clf(arch, int(latent_dim), n_classes, chosen["classifier_checkpoint"], device)
+clf_model = load_clf(arch, int(latent_dim), n_classes, str(classifier_checkpoint), device)
 
-norm_path = Path(chosen["encoder_checkpoint"]).parent.parent / "codes" / "norm_stats.npz"
+norm_path = encoder_checkpoint.parent.parent / "codes" / "norm_stats.npz"
 if norm_path.exists():
     norm = np.load(norm_path)
     mean, std = norm["mean"], norm["std"]

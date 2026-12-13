@@ -1,0 +1,44 @@
+{
+  "study": "lfw_cae_z64_fcn_v2",
+  "dataset": "lfw",
+  "encoder": "cae",
+  "latent_dim": 64,
+  "arch": "fcn",
+  "n_trials": 10,
+  "best_value": 0.24749351566508412,
+  "best_params": {
+    "channels": 16,
+    "lr": 0.0027051668818999287,
+    "weight_decay": 0.00021154290797261214,
+    "batch_size": 16
+  },
+  "best_trial": 8,
+  "best_user_attrs": {
+    "val_macro_f1": 0.24749351566508412,
+    "val_accuracy": 0.44329896907216493,
+    "best_epoch": 20,
+    "epochs_ran": 30,
+    "elapsed_sec": 3.262002944946289,
+    "n_params": 4455,
+    "checkpoint": "results/studies/lfw_cae_z64_fcn_v2/trial_008/model.pt",
+    "seed": 42,
+    "encoder_checkpoint": "results/lfw_cae_z64_seed42/autoencoder/best_model.pt"
+  },
+  "encoder_meta": {
+    "dataset": "lfw",
+    "pipeline_version": 2,
+    "encoder": "cae",
+    "latent_dim": 64,
+    "seed": 42,
+    "checkpoint": "results/lfw_cae_z64_seed42/autoencoder/best_model.pt",
+    "codes_dir": "results/lfw_cae_z64_seed42/codes",
+    "best_val_mse": 0.0044004287901958546,
+    "best_epoch": 30,
+    "epochs_ran": 30,
+    "elapsed_sec": 9.53777551651001,
+    "n_train": 772,
+    "n_val": 194,
+    "n_test": 322,
+    "n_classes": 7
+  }
+}

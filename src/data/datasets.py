@@ -41,6 +41,13 @@ def _to_chw64(images: np.ndarray) -> np.ndarray:
         arr = arr.mean(axis=-1)
     if arr.ndim != 3:
         raise ValueError(f"Formato de imagen no soportado: {arr.shape}")
+    # Mantener una escala de intensidad común entre imágenes. En particular,
+    # fetch_lfw_people ya entrega valores en [0,1]; normalizar cada rostro por
+    # separado altera contraste e iluminación, que son parte de la variación LFW.
+    arr = arr.astype(np.float32)
+    if arr.max() > 1.5:
+        arr = arr / 255.0
+    arr = np.clip(arr, 0.0, 1.0)
     # resize to 64x64 if needed
     if arr.shape[1:] != (64, 64):
         try:
@@ -51,21 +58,13 @@ def _to_chw64(images: np.ndarray) -> np.ndarray:
             ) from exc
         resized = []
         for img in arr:
-            # normalize to 0-255 for PIL
-            lo, hi = float(img.min()), float(img.max())
-            if hi > lo:
-                u8 = ((img - lo) / (hi - lo) * 255.0).astype(np.uint8)
-            else:
-                u8 = np.zeros_like(img, dtype=np.uint8)
+            # PIL trabaja con uint8; la conversión conserva la intensidad [0,1].
+            u8 = np.round(img * 255.0).astype(np.uint8)
             pil = Image.fromarray(u8, mode="L").resize((64, 64), Image.BILINEAR)
             resized.append(np.asarray(pil, dtype=np.float32) / 255.0)
         arr = np.stack(resized, axis=0)
     else:
         arr = arr.astype(np.float32)
-        # olivetti already in [0,1]; lfw may not be
-        if arr.max() > 1.5:
-            arr = arr / 255.0
-        arr = np.clip(arr, 0.0, 1.0)
     return arr[:, None, :, :].astype(np.float32)
 
 

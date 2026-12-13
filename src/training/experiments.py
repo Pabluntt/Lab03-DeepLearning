@@ -29,6 +29,12 @@ ENCODERS = ["cae", "cvae", "caae"]
 DIMS = [32, 64]
 CLFS = ["cnn1d", "fcn"]
 SEEDS_FINAL = [42, 123, 2026]
+PIPELINE_VERSION = 2
+
+
+def study_name(dataset: str, encoder: str, latent_dim: int, arch: str) -> str:
+    """Version studies when preprocessing or model objectives change."""
+    return f"{dataset}_{encoder}_z{latent_dim}_{arch}_v{PIPELINE_VERSION}"
 
 
 def _ensure_dir(p: Path) -> Path:
@@ -88,7 +94,8 @@ def prepare_representation(
     if meta_path.exists() and not force:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         # validar que tenga lo necesario
-        if Path(meta["checkpoint"]).exists() and paths["train"].exists():
+        if (meta.get("pipeline_version") == PIPELINE_VERSION
+                and Path(meta["checkpoint"]).exists() and paths["train"].exists()):
             return meta
 
     tr_loader, va_loader = _make_loaders(data, splits, batch_size=batch_size)
@@ -121,6 +128,7 @@ def prepare_representation(
 
     meta = {
         "dataset": data.name,
+        "pipeline_version": PIPELINE_VERSION,
         "encoder": encoder,
         "latent_dim": latent_dim,
         "seed": seed,
@@ -202,14 +210,14 @@ def run_study(
     codes = load_codes(rep_meta)
     n_classes = int(len(np.unique(codes["y_train"])))
 
-    study_name = f"{data.name}_{encoder}_z{latent_dim}_{arch}"
-    study_dir = _ensure_dir(out_root / "studies" / study_name)
+    name = study_name(data.name, encoder, latent_dim, arch)
+    study_dir = _ensure_dir(out_root / "studies" / name)
     db_path = out_root / "studies" / "optuna_studies.sqlite3"
     storage = f"sqlite:///{db_path.as_posix()}"
     sampler = optuna.samplers.TPESampler(seed=seed)
     pruner = optuna.pruners.MedianPruner(n_startup_trials=3, n_warmup_steps=10, interval_steps=5)
     study = optuna.create_study(direction="maximize", sampler=sampler, pruner=pruner,
-                                study_name=study_name, storage=storage, load_if_exists=True)
+                                study_name=name, storage=storage, load_if_exists=True)
 
     def objective(trial: optuna.Trial):
         params = suggest_params(trial, arch)
@@ -245,7 +253,7 @@ def run_study(
         trial.set_user_attr("encoder_checkpoint", rep_meta["checkpoint"])
         # guardar params resueltos
         _save_json(trial_dir / "trial.json", {
-            "study": study_name, "trial": trial.number, "params": params,
+            "study": name, "trial": trial.number, "params": params,
             "result": result, "seed": seed,
             "encoder": encoder, "latent_dim": latent_dim, "arch": arch, "dataset": data.name,
         })
@@ -260,7 +268,7 @@ def run_study(
     # exportar trials
     rows = []
     for t in study.trials:
-        row = {"study": study_name, "trial": t.number, "state": t.state.name, "value": t.value}
+        row = {"study": name, "trial": t.number, "state": t.state.name, "value": t.value}
         row.update({f"param_{k}": v for k, v in t.params.items()})
         for k in ["val_macro_f1","val_accuracy","best_epoch","epochs_ran","elapsed_sec","n_params","seed"]:
             row[k] = t.user_attrs.get(k)
@@ -274,7 +282,7 @@ def run_study(
 
     best = study.best_trial
     summary = {
-        "study": study_name,
+        "study": name,
         "dataset": data.name, "encoder": encoder, "latent_dim": latent_dim, "arch": arch,
         "n_trials": len(study.trials),
         "best_value": best.value,
