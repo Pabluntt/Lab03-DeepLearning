@@ -1,0 +1,27 @@
+{
+  "pipeline_version": 2,
+  "dataset": "lfw",
+  "encoder": "caae",
+  "latent_dim": 64,
+  "arch": "fcn",
+  "seed": 2026,
+  "test_macro_f1": 0.16107820292672667,
+  "test_accuracy": 0.36645962732919257,
+  "val_macro_f1": 0.19125439929611263,
+  "val_accuracy": 0.4072164948453608,
+  "best_epoch": 22,
+  "epochs_ran": 32,
+  "elapsed_sec": 6.189032554626465,
+  "n_params": 4455,
+  "encoder_best_val_mse": 0.008780233033923144,
+  "encoder_test_mse": 0.00872814205839582,
+  "encoder_best_epoch": 25,
+  "encoder_checkpoint": "results_retrain_full\\lfw_caae_z64_seed2026\\autoencoder\\best_model.pt",
+  "classifier_checkpoint": "results_retrain_full\\final\\lfw\\caae_z64\\fcn\\seed_2026\\model.pt",
+  "params": {
+    "channels": 16,
+    "lr": 0.0027051668818999287,
+    "weight_decay": 0.00021154290797261214,
+    "batch_size": 16
+  }
+}

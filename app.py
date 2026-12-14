@@ -13,9 +13,11 @@ from src.training.experiments import PIPELINE_VERSION
 
 st.set_page_config(page_title="Lab 3 - Reconocimiento facial", layout="wide")
 st.title("Laboratorio 3 - Codificacion y reconocimiento de rostros")
-st.caption("Selecciona base, codificador y clasificador. Carga una foto para ver reconstruccion y prediccion.")
+st.caption("Selecciona base, codificador y clasificador. La prediccion asigna una identidad entre las clases conocidas por el modelo.")
 
-RESULTS = Path("results")
+# Artefactos de la evaluación final del proyecto.
+PROJECT_ROOT = Path(__file__).resolve().parent
+RESULTS = PROJECT_ROOT / "results_retrain_full"
 
 
 def find_available():
@@ -42,9 +44,9 @@ def resolve_result_path(value: str) -> Path:
     if path.exists():
         return path
     parts = path.parts
-    if "results" in parts:
-        idx = parts.index("results")
-        relocated = RESULTS.joinpath(*parts[idx + 1 :])
+    if RESULTS.name in parts:
+        idx = parts.index(RESULTS.name)
+        relocated = PROJECT_ROOT.joinpath(*parts[idx:])
         if relocated.exists():
             return relocated
     return path
@@ -74,18 +76,22 @@ def load_clf(arch: str, latent_dim: int, n_classes: int, checkpoint: str, device
 
 rows = find_available()
 if not rows:
-    st.warning("No hay resultados finales en results/final. Ejecuta la busqueda y la evaluacion final primero (o el smoke test).")
+    st.warning("No hay resultados finales en results_retrain_full/final. Ejecuta la evaluación final primero.")
     st.stop()
 
 datasets = sorted({r["dataset"] for r in rows})
 col1, col2, col3, col4 = st.columns(4)
-dataset = col1.selectbox("Base", datasets, format_func=str.upper)
+dataset_default = datasets.index("olivetti") if "olivetti" in datasets else 0
+dataset = col1.selectbox("Base", datasets, index=dataset_default, format_func=str.upper)
 encoders = sorted({r["encoder"] for r in rows if r["dataset"] == dataset})
-encoder = col2.selectbox("Codificador", encoders, format_func=str.upper)
+encoder_default = encoders.index("cae") if "cae" in encoders else 0
+encoder = col2.selectbox("Codificador", encoders, index=encoder_default, format_func=str.upper)
 dims = sorted({int(r["latent_dim"]) for r in rows if r["dataset"] == dataset and r["encoder"] == encoder})
-latent_dim = col3.selectbox("Dimension z", dims)
+dim_default = dims.index(32) if 32 in dims else 0
+latent_dim = col3.selectbox("Dimension z", dims, index=dim_default)
 archs = sorted({r["arch"] for r in rows if r["dataset"] == dataset and r["encoder"] == encoder and int(r["latent_dim"]) == latent_dim})
-arch = col4.selectbox("Clasificador", archs, format_func=str.upper)
+arch_default = archs.index("cnn1d") if "cnn1d" in archs else 0
+arch = col4.selectbox("Clasificador", archs, index=arch_default, format_func=str.upper)
 
 class_names = load_class_names(RESULTS / f"classes_{dataset}.json")
 
@@ -125,10 +131,15 @@ else:
     st.warning("No se encontro norm_stats.npz; la prediccion puede ser incorrecta.")
 
 uploaded = st.file_uploader("Cargar fotografia (rostro)", type=["png", "jpg", "jpeg", "bmp", "pgm"])
+st.caption("La predicción elige entre identidades conocidas por el modelo. Fotos externas pueden diferir del conjunto de entrenamiento en encuadre, iluminación y escala; su predicción no equivale a una evaluación en TEST.")
 true_label = st.text_input("Identidad real (opcional, numero)", value="")
 
 if uploaded is not None:
-    img = Image.open(uploaded).convert("L").resize((64, 64))
+    # El modelo recibe imágenes en escala de grises, 64x64 y rango [0,1],
+    # igual que las entradas del conjunto usado durante el entrenamiento.
+    img = Image.open(uploaded).convert("L").resize(
+        (64, 64), resample=Image.Resampling.BILINEAR
+    )
     x = np.asarray(img, dtype=np.float32) / 255.0
     x_t = torch.from_numpy(x).unsqueeze(0).unsqueeze(0)
 

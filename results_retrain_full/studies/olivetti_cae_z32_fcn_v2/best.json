@@ -1,0 +1,44 @@
+{
+  "study": "olivetti_cae_z32_fcn_v2",
+  "dataset": "olivetti",
+  "encoder": "cae",
+  "latent_dim": 32,
+  "arch": "fcn",
+  "n_trials": 10,
+  "best_value": 0.7176190476190476,
+  "best_params": {
+    "channels": 32,
+    "lr": 0.001205712628744377,
+    "weight_decay": 6.251373574521755e-05,
+    "batch_size": 16
+  },
+  "best_trial": 0,
+  "best_user_attrs": {
+    "val_macro_f1": 0.7176190476190476,
+    "val_accuracy": 0.7333333333333333,
+    "best_epoch": 41,
+    "epochs_ran": 50,
+    "elapsed_sec": 4.3746867179870605,
+    "n_params": 18184,
+    "checkpoint": "results_retrain_full\\studies\\olivetti_cae_z32_fcn_v2\\trial_000\\model.pt",
+    "seed": 42,
+    "encoder_checkpoint": "results_retrain_full\\olivetti_cae_z32_seed42\\autoencoder\\best_model.pt"
+  },
+  "encoder_meta": {
+    "dataset": "olivetti",
+    "pipeline_version": 2,
+    "encoder": "cae",
+    "latent_dim": 32,
+    "seed": 42,
+    "checkpoint": "results_retrain_full\\olivetti_cae_z32_seed42\\autoencoder\\best_model.pt",
+    "codes_dir": "results_retrain_full\\olivetti_cae_z32_seed42\\codes",
+    "best_val_mse": 0.005672607446710268,
+    "best_epoch": 30,
+    "epochs_ran": 30,
+    "elapsed_sec": 9.34201717376709,
+    "n_train": 240,
+    "n_val": 60,
+    "n_test": 100,
+    "n_classes": 40
+  }
+}
